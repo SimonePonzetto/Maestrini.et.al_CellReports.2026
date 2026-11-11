@@ -494,13 +494,13 @@ ggsurvplot(fit, data = patientTable_mergedClinical,
            pval = TRUE,
            conf.int = TRUE,
            xlab = "Time (days)",
-           ylab = "Overall Survival Probability",
+           ylab = "DFS Probability",
            legend.title = "Class",
            legend.labs = c("PSI > q75", "PSI < q25"),
            palette = c("red3", "blue3"))
 
 
-cox_fit <- coxph(Surv(overall_survival, deceased) ~ Split, data = patientTable_mergedClinical)
+cox_fit <- coxph(Surv(dfs_time, dfs_event) ~ Split, data = patientTable_mergedClinical)
 
 hr   <- round(exp(coef(cox_fit)), 2)
 lcl  <- round(exp(confint(cox_fit))[1], 2)
@@ -513,7 +513,7 @@ plotSurv <- ggsurvplot(fit, data = patientTable_mergedClinical,
                        pval = TRUE,
                        conf.int = TRUE,
                        xlab = "Time (days)",
-                       ylab = "Overall Survival Probability",
+                       ylab = "DFS Probability",
                        legend.title = "Class",
                        legend.labs = c("PSI > q75", "PSI < q25"),
                        palette = c("red3", "blue3"),
@@ -550,13 +550,13 @@ ggsurvplot(fit, data = patientTable_mergedClinical,
            pval = TRUE,
            conf.int = TRUE,
            xlab = "Time (days)",
-           ylab = "Overall Survival Probability",
+           ylab = "DFS Probability",
            legend.title = "Class",
            legend.labs = c("PSI > q33", "PSI < q33"),
            palette = c("red3", "blue3"))
 
 
-cox_fit <- coxph(Surv(overall_survival, deceased) ~ Split, data = patientTable_mergedClinical)
+cox_fit <- coxph(Surv(dfs_time, dfs_event) ~ Split, data = patientTable_mergedClinical)
 
 hr   <- round(exp(coef(cox_fit)), 2)
 lcl  <- round(exp(confint(cox_fit))[1], 2)
@@ -569,7 +569,7 @@ plotSurv <- ggsurvplot(fit, data = patientTable_mergedClinical,
                        pval = TRUE,
                        conf.int = TRUE,
                        xlab = "Time (days)",
-                       ylab = "Overall Survival Probability",
+                       ylab = "DFS Probability",
                        legend.title = "Class",
                        legend.labs = c("PSI > q33", "PSI < q33"),
                        palette = c("red3", "blue3"),
@@ -606,13 +606,13 @@ ggsurvplot(fit, data = patientTable_mergedClinical,
            pval = TRUE,
            conf.int = TRUE,
            xlab = "Time (days)",
-           ylab = "Overall Survival Probability",
+           ylab = "DFS Probability",
            legend.title = "Class",
            legend.labs = c("PSI > q50", "PSI < q50"),
            palette = c("red3", "blue3"))
 
 
-cox_fit <- coxph(Surv(overall_survival, deceased) ~ Split, data = patientTable_mergedClinical)
+cox_fit <- coxph(Surv(dfs_time, dfs_event) ~ Split, data = patientTable_mergedClinical)
 
 hr   <- round(exp(coef(cox_fit)), 2)
 lcl  <- round(exp(confint(cox_fit))[1], 2)
@@ -625,7 +625,7 @@ plotSurv <- ggsurvplot(fit, data = patientTable_mergedClinical,
                        pval = TRUE,
                        conf.int = TRUE,
                        xlab = "Time (days)",
-                       ylab = "Overall Survival Probability",
+                       ylab = "DFS Probability",
                        legend.title = "Class",
                        legend.labs = c("PSI > q50", "PSI < q50"),
                        palette = c("red3", "blue3"),
