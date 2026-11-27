@@ -56,7 +56,6 @@ Datasets/PSI_download_COAD.txt ─┬─► [1] Normal vs Tumor
 | `Datasets/PSI_download_COAD.txt` | TCGA SpliceSeq | 2 MYO6 splicing events × 499 samples (10 annotation columns, then samples, then `avg_exp_pct`). Missing values are coded `null`. |
 | `Datasets/cms_labels_public_all.txt` | Guinney et al. 2015 (CRCSC) | CMS labels for 14 public cohorts; only `dataset == "tcga"` is used (573 samples: CMS1 = 76, CMS2 = 220, CMS3 = 72, CMS4 = 144, no label = 61). |
 | `Datasets/41467_2022_30489_MOESM7_ESM.xlsx` | Supplementary Data 4 of doi:10.1038/s41467-022-30489-z | rMATS results, WT vs *Apc* fl/fl; sheet 5 (`rMATS_WT_APC_SE`) is used. |
-| `Datasets/HALLMARK_WNT_BETA_CATENIN_SIGNALING.v2026.1.Hs.gmt` | MSigDB | 42-gene Hallmark Wnt/β-catenin set. **Not read by any script currently shipped** (see §7). |
 | GDC clinical, STAR counts, BCR XML | TCGAbiolinks (`GDCquery*`) | Downloaded at run time, not stored in the repo. |
 | `Tumor.purity` | TCGAbiolinks built-in dataset | Consensus purity estimates (ESTIMATE, ABSOLUTE, LUMP, IHC, CPE). |
 
@@ -286,7 +285,6 @@ PSI is lower in *Apc* fl/fl than WT for all three events.
 ├── AnalysisResults/        # figures (PDF/SVG) produced by the scripts
 ├── Datasets/
 │   ├── 41467_2022_30489_MOESM7_ESM.xlsx
-│   ├── HALLMARK_WNT_BETA_CATENIN_SIGNALING.v2026.1.Hs.gmt
 │   ├── PSI_download_COAD.txt
 │   └── cms_labels_public_all.txt
 ├── Scripts/
