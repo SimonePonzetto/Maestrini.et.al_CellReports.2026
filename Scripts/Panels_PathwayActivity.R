@@ -175,17 +175,6 @@ str(model)
 
 model[1:2] <- sapply(model[1:2], FUN = as.character)
 
-res_decoupleR_mlm <- decoupleR::run_mlm(mat = log2tpm_filt, 
-                               network = model, 
-                               .source = "pathway", 
-                               .target = 'gene', 
-                               .mor = "weight", na.rm = T)
-res_decoupleR_ulm <- decoupleR::run_ulm(mat = log2tpm_filt, 
-                                        network = model, 
-                                        .source = "pathway", 
-                                        .target = 'gene', 
-                                        .mor = "weight", na.rm = T)
-
 res_decoupleR <- decoupleR::decouple(mat = log2tpm_filt, 
                                         network = model, 
                                         .source = "pathway", 
@@ -273,10 +262,10 @@ wnt$Split <- factor(wnt$Split, levels = c("Iq", "IIq", "IIIq", "IVq"))
 BoxPlot <- ggplot(wnt, aes(x = Split, y = score, fill = Split)) +
   geom_boxplot(notch = T, outlier.size = 0.5, linewidth = 0.3, show.legend = F) +
   scale_fill_manual(values = c("grey88", "grey66", "grey44", "grey22")) +
-  annotate("text", label = paste0("N=", nrow(wnt[wnt$Stage == "Stage I",])), x = 1, y = -0.8) +
-  annotate("text", label = paste0("N=", nrow(wnt[wnt$Stage == "Stage II",])), x = 2, y = -0.8) +
-  annotate("text", label = paste0("N=", nrow(wnt[wnt$Stage == "Stage III",])), x = 3, y = -0.8) +
-  annotate("text", label = paste0("N=", nrow(wnt[wnt$Stage == "Stage IV",])), x = 4, y = -0.8) +
+  annotate("text", label = paste0("N=", nrow(wnt[wnt$Split == "Iq",])), x = 1, y = -0.8) +
+  annotate("text", label = paste0("N=", nrow(wnt[wnt$Split == "IIq",])), x = 2, y = -0.8) +
+  annotate("text", label = paste0("N=", nrow(wnt[wnt$Split == "IIIq",])), x = 3, y = -0.8) +
+  annotate("text", label = paste0("N=", nrow(wnt[wnt$Split == "IVq",])), x = 4, y = -0.8) +
   scale_y_continuous(breaks = seq(-0.9, 0.6, by = 0.2), limits = c(-0.9, 0.9)) +
   xlab(NULL) +
   ylab("Wnt Pathway Activity") +
