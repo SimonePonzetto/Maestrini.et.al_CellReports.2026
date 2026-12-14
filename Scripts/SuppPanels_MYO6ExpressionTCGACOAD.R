@@ -140,4 +140,4 @@ p_with_details <- p +
 
 print(p_with_details)
 
-ggsave(filename = paste0("Output/", gene, "_ViolinPlot.pdf"), plot = p_with_details, device = "pdf", width = 6, height = 6)
+ggsave(filename = paste0("AnalysisResults/", gene, "_ViolinPlot.pdf"), plot = p_with_details, device = "pdf", width = 6, height = 6)
