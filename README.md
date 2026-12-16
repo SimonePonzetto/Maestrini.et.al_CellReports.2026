@@ -42,13 +42,13 @@ with TCGAbiolinks). One script re-plots published mouse rMATS results as orthogo
 Datasets/PSI_download_COAD.txt ─┬─► [1] Normal vs Tumor
                                 ├─► [2] Clinical groups / CMS ◄── cms_labels_public_all.txt
  GDC clinical (TCGAbiolinks) ───┼─► [3] Survival (OS, DFS)
-                                ├─► [4] Wnt activity  ◄── GDC STAR counts + PROGENy
-                                ├─► [8] MYO6 gene expression levels  
+                                └─► [4] Wnt activity  ◄── GDC STAR counts + PROGENy
+   
  Tumor.purity (TCGAbiolinks) ───┼─► [5] Purity correlation
                                 └─► [6] CIBERSORT correlation ◄── GDC STAR counts + LM22
  Published rMATS (Suppl. Data) ───► [7] Mouse validation
-```
-
+ GDC STAR Counts ───► [8] MYO6 gene expression levels 
+```                          
 ---
 
 ## 2. Input data
