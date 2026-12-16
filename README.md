@@ -36,12 +36,14 @@ with TCGAbiolinks). One script re-plots published mouse rMATS results as orthogo
 | 5 | `SuppPanels_PurityComponentCorrelation.R` | Is PSI confounded by tumour purity? | TCGA-COAD |
 | 6 | `SuppPanels_CibersortCorrelation.R` | Does PSI associate with immune composition after adjusting for purity and stage? | TCGA-COAD primary tumours |
 | 7 | `SuppPanels_MYO6ValidationNatComm.R` | Is Myo6 exon usage changed on Wnt activation in mouse intestine? | Published rMATS data (WT vs *Apc* fl/fl) |
+| 8 | `SuppPanels_MYO6ExpressionTCGACOAD.R` | Are MYO6 expression levels changing in TCGA-COAD as splicing does? | TCGA-COAD adjacent normal and primary tumor |
 
 ```
 Datasets/PSI_download_COAD.txt ─┬─► [1] Normal vs Tumor
                                 ├─► [2] Clinical groups / CMS ◄── cms_labels_public_all.txt
  GDC clinical (TCGAbiolinks) ───┼─► [3] Survival (OS, DFS)
                                 ├─► [4] Wnt activity  ◄── GDC STAR counts + PROGENy
+                                ├─► [8] MYO6 gene expression levels  
  Tumor.purity (TCGAbiolinks) ───┼─► [5] Purity correlation
                                 └─► [6] CIBERSORT correlation ◄── GDC STAR counts + LM22
  Published rMATS (Suppl. Data) ───► [7] Mouse validation
@@ -264,6 +266,16 @@ PSI is lower in *Apc* fl/fl than WT for all three events.
 
 ---
 
+### 4.8 `SuppPanels_MYO6ExpressionTCGACOAD.R` - Checking MYO6 expression in TCGA-COAD
+
+**Goal.** Check within the same TCGA-COAD patients samples whether MYO6 expression levels are actually changing between conditions or splicing decision appears to be uncoupled from expression modulation. To keep consistency within the manuscript narration, TCGA-COAD RNA-Seq samples will be filtered to keep just patients matching with PSI table.
+
+**Approach.** Retrieve TCGA-COAD raw STAR counts, filter samples to keep the same analyzed for splicing and then perform DGE to compare MYO6 levels between adjacent normal (NT) and primary tumor (TP).
+
+**Output.** `ENSG00000196586_ViolinPlot.pdf`
+
+---
+
 ## 5. Output → script map
 
 | `AnalysisResults/` file | Script |
@@ -275,6 +287,7 @@ PSI is lower in *Apc* fl/fl than WT for all three events.
 | `Correlation_PSIwCPE` | `SuppPanels_PurityComponentCorrelation.R` |
 | `Correlation_PSI_CIBERSORT_bar` (+ scatter, CSV) | `SuppPanels_CibersortCorrelation.R` |
 | `MYO6_rMATS.PSI_PohletAl.svg` | `SuppPanels_MYO6ValidationNatComm.R` |
+| `ENSG00000196586_ViolinPlot` | `SuppPanels_MYO6ExpressionTCGACOAD.R` |
 
 ---
 
@@ -294,7 +307,8 @@ PSI is lower in *Apc* fl/fl than WT for all three events.
 │   ├── Panels_PathwayActivity.R
 │   ├── SuppPanels_PurityComponentCorrelation.R
 │   ├── SuppPanels_CibersortCorrelation.R
-│   └── SuppPanels_MYO6ValidationNatComm.R
+│   ├── SuppPanels_MYO6ValidationNatComm.R
+|   └── SuppPanels_MYO6ExpressionTCGACOAD.R
 ├── renv.lock
 └── README.md
 ```
